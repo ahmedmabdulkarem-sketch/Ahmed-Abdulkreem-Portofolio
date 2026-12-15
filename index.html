@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmed Abdulkareem | Lead of Digital Products</title>
+    <meta name="description" content="Interactive technical portfolio for a Lead of Digital Products featuring AI sandbox and simulated recruiter assistant." />
+    <meta property="og:title" content="Ahmed Abdulkareem | Lead of Digital Products" />
+    <meta property="og:description" content="Interactive technical portfolio for a Lead of Digital Products featuring AI sandbox and simulated recruiter assistant." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var _fetch = window.fetch;
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            try {
+              Object.defineProperty(Window.prototype, 'fetch', {
+                get: function() { return _fetch; },
+                set: function(v) { _fetch = v; },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (e) {}
+          }
+          if (typeof window !== 'undefined') {
+            try {
+              Object.defineProperty(window, 'fetch', {
+                get: function() { return _fetch; },
+                set: function(v) { _fetch = v; },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (e) {}
+          }
+
+          window.addEventListener('error', function(event) {
+            if (event && event.filename && event.filename.indexOf('chrome-extension://') !== -1) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+              return true;
+            }
+            if (event && event.message && event.message.indexOf('fetch') !== -1 && event.message.indexOf('getter') !== -1) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+              return true;
+            }
+          }, true);
+
+          var theme = localStorage.getItem('theme') || 'dark';
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+          
+          var lang = localStorage.getItem('language') || 'en';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="font-sans antialiased bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

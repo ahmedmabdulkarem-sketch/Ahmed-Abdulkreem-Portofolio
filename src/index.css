@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-arabic: 'Readex Pro', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Arabic Typography - Readex Pro across all elements in Arabic mode */
+:root[lang="ar"],
+:root[dir="rtl"],
+html[lang="ar"],
+html[dir="rtl"],
+body[dir="rtl"],
+[lang="ar"],
+[dir="rtl"] {
+  --font-sans: 'Readex Pro', sans-serif;
+  --font-heading: 'Readex Pro', sans-serif;
+  font-family: 'Readex Pro', sans-serif !important;
+}
+
+[lang="ar"] :not(svg, svg *, [class*="lucide"]),
+[dir="rtl"] :not(svg, svg *, [class*="lucide"]) {
+  font-family: 'Readex Pro', sans-serif !important;
+}
+
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] h4, [lang="ar"] h5, [lang="ar"] h6,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6,
+[lang="ar"] button, [dir="rtl"] button,
+[lang="ar"] input, [dir="rtl"] input,
+[lang="ar"] textarea, [dir="rtl"] textarea {
+  font-family: 'Readex Pro', sans-serif !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+

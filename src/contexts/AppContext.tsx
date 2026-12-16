@@ -148,7 +148,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []); // Only run on mount, rest is handled in toggle
 
   const toggleTheme = () => {
-    if (!document.startViewTransition) {
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTheme(prev => {
         const next = prev === 'dark' ? 'light' : 'dark';
         applyTheme(next);
@@ -168,7 +168,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleLanguage = () => {
-    if (!document.startViewTransition) {
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setLanguage(prev => {
         const next = prev === 'en' ? 'ar' : 'en';
         applyLanguage(next);

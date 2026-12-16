@@ -1,80 +1,82 @@
 import { useState } from 'react';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/Tabs';
-import { Card, CardContent } from '@/components/ui/Card';
-import { Network, Database, Settings2 } from 'lucide-react';
+import { ArrowRight, Bot, Database, Layers3, Network, Settings2, Workflow } from 'lucide-react';
 import { useAppContext } from '@/contexts/AppContext';
 
+const demos = [
+  {
+    id: 'workflow', icon: Network, label: 'sandbox.workflow', title: 'sandbox.aiTitle',
+    steps: [
+      ['Receive', 'استقبال', 'A new request enters the workflow with its source and context.', 'يدخل طلب جديد إلى سير العمل مع مصدره وسياقه.'],
+      ['Classify', 'تصنيف', 'An agent identifies the request type and chooses a route for review.', 'يحدد الوكيل نوع الطلب ويختار مسار المراجعة.'],
+      ['Route', 'توجيه', 'The matching team receives the request and its classification.', 'يتلقى الفريق المختص الطلب وتصنيفه.'],
+    ],
+  },
+  {
+    id: 'architecture', icon: Database, label: 'sandbox.architecture', title: 'sandbox.archTitle',
+    steps: [
+      ['Interface', 'واجهة', 'The interface collects input and displays the result.', 'تجمع الواجهة المدخلات وتعرض النتيجة.'],
+      ['Service', 'خدمة', 'The service validates input and applies business rules.', 'تتحقق الخدمة من المدخلات وتطبق قواعد العمل.'],
+      ['Storage', 'تخزين', 'The database stores records and enforces access rules.', 'تخزن قاعدة البيانات السجلات وتطبق قواعد الوصول.'],
+    ],
+  },
+  {
+    id: 'playground', icon: Settings2, label: 'sandbox.playground', title: 'sandbox.playTitle',
+    steps: [
+      ['Define', 'تحديد', 'Describe who has the problem and what outcome they need.', 'حدد من يواجه المشكلة والنتيجة التي يحتاج إليها.'],
+      ['Prototype', 'نموذج', 'Test the smallest version that lets someone try the core task.', 'اختبر أبسط نسخة تتيح للمستخدم تجربة المهمة الأساسية.'],
+      ['Measure', 'قياس', 'Compare completion and friction against the original experience.', 'قارن إكمال المهمة والصعوبات بالتجربة الأصلية.'],
+    ],
+  },
+] as const;
+
+const stepIcons = [Workflow, Bot, Layers3];
+
 export function Sandbox() {
-  const { t } = useAppContext();
-  const [activeTab, setActiveTab] = useState('workflow');
+  const { t, language } = useAppContext();
+  const ar = language === 'ar';
+  const [demoIndex, setDemoIndex] = useState(0);
+  const [step, setStep] = useState(0);
+  const demo = demos[demoIndex];
 
   return (
-    <section id="sandbox" className="py-20 px-6 max-w-5xl mx-auto">
-      <div className="mb-12 text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 mb-4">{t('sandbox.title')}</h2>
-        <p className="text-zinc-600 dark:text-zinc-400">{t('sandbox.subtitle')}</p>
+    <section id="sandbox">
+      <div>
+        <h2>{t('sandbox.title')}</h2>
+        <p>{ar ? 'استكشف كيف تعمل الأتمتة والبنية التقنية وتجارب المنتج خطوة بخطوة.' : 'Explore automation, system architecture, and product experiments one step at a time.'}</p>
       </div>
-
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <div className="flex justify-center mb-8">
-          <TabsList className="grid w-full max-w-md grid-cols-3">
-            <TabsTrigger value="workflow">{t('sandbox.workflow')}</TabsTrigger>
-            <TabsTrigger value="architecture">{t('sandbox.architecture')}</TabsTrigger>
-            <TabsTrigger value="playground">{t('sandbox.playground')}</TabsTrigger>
-          </TabsList>
+      <div className="md-surface sandbox-shell">
+        <fieldset className="demo-switch">
+          <legend className="sr-only">{ar ? 'اختر عرضًا تفاعليًا' : 'Choose a demo'}</legend>
+          {demos.map(({ id, label, icon: Icon }, index) => (
+            <label key={id} className="demo-option">
+              <input className="sr-only" type="radio" name="sandbox-demo" checked={index === demoIndex}
+                onChange={() => { setDemoIndex(index); setStep(0); }} />
+              <Icon size={18} aria-hidden="true" />{t(label)}
+            </label>
+          ))}
+        </fieldset>
+        <div className="demo-body">
+          <div className="demo-canvas">
+            {demo.steps.map((labels: readonly string[], index: number) => {
+              const [enLabel, arLabel] = labels;
+              const Icon = stepIcons[index];
+              return (
+                <div className="demo-node-wrap" key={enLabel}>
+                  {index > 0 && <ArrowRight className="demo-arrow" size={20} aria-hidden="true" />}
+                  <button type="button" className="demo-node" aria-pressed={step === index} onClick={() => setStep(index)}>
+                    <Icon size={23} aria-hidden="true" />
+                    {ar ? arLabel : enLabel}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <div className="demo-details" aria-live="polite">
+            <h3>{t(demo.title)}</h3>
+            <p>{demo.steps[step][ar ? 3 : 2]}</p>
+          </div>
         </div>
-
-        <TabsContent value="workflow">
-          <Card className="border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/10">
-            <CardContent className="p-8 sm:p-12 flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center mb-6">
-                <Network className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-2">{t('sandbox.aiTitle')}</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 max-w-md mb-8">
-                {t('sandbox.aiDesc')}
-              </p>
-              <div className="w-full max-w-2xl h-64 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-center bg-white/50 dark:bg-zinc-900/50">
-                <span className="text-sm font-medium text-zinc-500 dark:text-zinc-500">{t('sandbox.placeholder1')}</span>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="architecture">
-          <Card className="border-blue-500/20 bg-blue-50/50 dark:bg-blue-950/10">
-            <CardContent className="p-8 sm:p-12 flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center mb-6">
-                <Database className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-2">{t('sandbox.archTitle')}</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 max-w-md mb-8">
-                {t('sandbox.archDesc')}
-              </p>
-              <div className="w-full max-w-2xl h-64 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-center bg-white/50 dark:bg-zinc-900/50">
-                <span className="text-sm font-medium text-zinc-500 dark:text-zinc-500">{t('sandbox.placeholder2')}</span>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="playground">
-          <Card className="border-purple-500/20 bg-purple-50/50 dark:bg-purple-950/10">
-            <CardContent className="p-8 sm:p-12 flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center mb-6">
-                <Settings2 className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-2">{t('sandbox.playTitle')}</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 max-w-md mb-8">
-                {t('sandbox.playDesc')}
-              </p>
-              <div className="w-full max-w-2xl h-64 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-center bg-white/50 dark:bg-zinc-900/50">
-                <span className="text-sm font-medium text-zinc-500 dark:text-zinc-500">{t('sandbox.placeholder3')}</span>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+      </div>
     </section>
   );
 }

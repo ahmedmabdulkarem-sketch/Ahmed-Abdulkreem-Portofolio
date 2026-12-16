@@ -39,7 +39,7 @@ export function AccordionItem({
   key?: React.Key;
 }) {
   return (
-    <div className={cn('rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800/50 dark:bg-zinc-900/30 overflow-hidden', className)}>
+    <div className={cn('md-surface', className)}>
       {React.Children.map(children, (child) => {
         if (React.isValidElement(child)) {
           return React.cloneElement(child, { itemValue: value } as any);
@@ -66,14 +66,14 @@ export function AccordionTrigger({
 
   return (
     <button
-      type="button"
+      type="button" aria-expanded={isOpen}
       onClick={() => context.onValueChange(isOpen ? null : (itemValue as string))}
       className={cn(
-        'flex w-full items-center justify-between p-6 font-medium transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800/50 cursor-pointer',
+        'flex w-full items-center justify-between p-6 font-medium rounded-[1.75rem] transition-colors hover:bg-[var(--surface-high)] cursor-pointer',
         className
       )}
     >
-      <div className="flex-1 text-left">{children}</div>
+      <div className="flex-1 text-start">{children}</div>
       <ChevronDown
         className={cn('h-5 w-5 shrink-0 text-zinc-500 transition-transform duration-200', isOpen && 'rotate-180')}
       />
@@ -99,10 +99,10 @@ export function AccordionContent({
     <AnimatePresence initial={false}>
       {isOpen && (
         <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
           className="overflow-hidden"
         >
           <div className={cn('p-6 pt-0', className)}>{children}</div>

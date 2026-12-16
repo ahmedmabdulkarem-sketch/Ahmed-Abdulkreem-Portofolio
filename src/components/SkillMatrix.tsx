@@ -33,14 +33,10 @@ export function SkillMatrix() {
         <p className="text-zinc-600 dark:text-zinc-400">{t('skills.subtitle')}</p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+      <div className="flex flex-wrap items-center gap-2 mb-6">
         <button
           onClick={() => setActiveCategory('All')}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-            activeCategory === 'All'
-              ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900'
-              : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800/50 dark:text-zinc-400 dark:hover:bg-zinc-800'
-          }`}
+          aria-pressed={activeCategory === 'All'} className="skill-filter px-4 py-2 rounded-lg text-sm font-medium cursor-pointer"
         >
           {t('skills.all')}
         </button>
@@ -48,18 +44,14 @@ export function SkillMatrix() {
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-              activeCategory === cat
-                ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900'
-                : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800/50 dark:text-zinc-400 dark:hover:bg-zinc-800'
-            }`}
+            aria-pressed={activeCategory === cat} className="skill-filter px-4 py-2 rounded-lg text-sm font-medium cursor-pointer"
           >
             {cat}
           </button>
         ))}
       </div>
 
-      <motion.div layout className="flex flex-wrap justify-center gap-3">
+      <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <AnimatePresence>
           {filteredSkills.map((skill) => (
             <motion.div
@@ -70,7 +62,7 @@ export function SkillMatrix() {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800/50 dark:bg-zinc-900/50 shadow-sm">
+              <div className="skill-tile inline-flex items-center gap-2 px-4 py-2 rounded-xl">
                 <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{skill.name}</span>
                 <Badge variant={getBadgeVariant(skill.level)}>{skill.level}</Badge>
               </div>

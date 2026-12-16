@@ -22,7 +22,7 @@ export function FeaturedProjects() {
         {PROJECTS.map((project) => (
           <AccordionItem key={project.id} value={project.id}>
             <AccordionTrigger>
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 text-left">
+              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 text-start">
                 {project.logoUrl && (
                   <div className={cn(
                     "shrink-0 flex items-center justify-center bg-white rounded-lg border border-zinc-200 dark:border-none p-2 shadow-sm dark:bg-white/95",
@@ -33,13 +33,13 @@ export function FeaturedProjects() {
                 )}
                 <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{project.title}</span>
+                    <span className="text-xl font-heading font-semibold text-[var(--on-surface)]">{project.title}</span>
                     {project.isPersonalProject && (
-                      <Badge variant="outline" className="text-[10px] font-bold uppercase px-1.5 py-0 border-purple-200 text-purple-700 dark:border-purple-800 dark:text-purple-400">{t('projects.personal')}</Badge>
+                      <Badge variant="outline" className="text-[10px]">{t('projects.personal')}</Badge>
                     )}
                   </div>
-                  <span className="text-sm font-normal text-zinc-500 dark:text-zinc-400 hidden md:inline-block">—</span>
-                  <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">{project.focus}</span>
+
+                  <span className="text-sm font-medium text-[var(--primary)]">{project.focus}</span>
                 </div>
               </div>
             </AccordionTrigger>

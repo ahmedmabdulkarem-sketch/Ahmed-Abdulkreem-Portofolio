@@ -4,6 +4,7 @@
  */
 
 import { useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
 import { SkillMatrix } from '@/components/SkillMatrix';
@@ -13,7 +14,7 @@ import { AIChatbot } from '@/components/AIChatbot';
 import { useAppContext } from '@/contexts/AppContext';
 
 export default function App() {
-  const { t } = useAppContext();
+  const { t, language } = useAppContext();
 
   useEffect(() => {
     // Inject JSON-LD structured data for SEO & AI indexing
@@ -44,26 +45,27 @@ export default function App() {
     });
     document.head.appendChild(script);
 
-    return () => {
-      document.head.removeChild(script);
-    };
+    return () => script.remove();
   }, [t]);
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 selection:bg-indigo-500/30 selection:text-indigo-900 dark:selection:text-indigo-100 font-sans pb-20 md:pb-0 overflow-x-hidden">
-      <Navigation />
-      
-      <main id="hero" className="flex flex-col">
-        <Hero />
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-zinc-200 dark:via-zinc-800 to-transparent" />
-        <SkillMatrix />
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-zinc-200 dark:via-zinc-800 to-transparent" />
-        <FeaturedProjects />
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-zinc-200 dark:via-zinc-800 to-transparent" />
-        <Sandbox />
-      </main>
-
-      <AIChatbot />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="portfolio-app">
+        <a className="skip-link" href="#content">{language === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+        <Navigation />
+        <main id="content" tabIndex={-1}>
+          <Hero />
+          <hr className="section-divider" />
+          <FeaturedProjects />
+          <hr className="section-divider" />
+          <SkillMatrix />
+          <hr className="section-divider" />
+          <Sandbox />
+        </main>
+        <hr className="section-divider" />
+        <footer className="portfolio-footer">{language === 'ar' ? 'أحمد عبد الكريم' : 'Ahmed Abdulkareem'}</footer>
+        <AIChatbot />
+      </div>
+    </MotionConfig>
   );
 }

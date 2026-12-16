@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Bot, User, Send, X, MessageSquare, Sparkles } from 'lucide-react';
+import { Bot, User, Send, X, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChatMessage } from '@/types';
 import { useAppContext } from '@/contexts/AppContext';
@@ -60,7 +60,7 @@ export function AIChatbot() {
   }, [messages, isTyping]);
 
   const handleSend = (text: string) => {
-    if (!text.trim()) return;
+    if (!text.trim() || isTyping) return;
 
     const userMessage: ChatMessage = {
       id: Date.now().toString(),
@@ -97,18 +97,17 @@ export function AIChatbot() {
       <AnimatePresence>
         {!isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className={`fixed bottom-6 ${language === 'ar' ? 'left-6' : 'right-6'} z-50`}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            className={`fixed chat-position ${language === 'ar' ? 'left-6' : 'right-6'} z-50`}
           >
             <button
               onClick={() => setIsOpen(true)}
-              className="flex items-center justify-center w-14 h-14 rounded-full bg-zinc-900 text-zinc-50 shadow-lg hover:bg-zinc-800 transition-transform hover:scale-105 active:scale-95 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer group"
-              aria-label="Open AI Recruiter Assistant"
+              className="chat-launcher"
+              aria-label={t('chatbot.title')}
             >
-              <Sparkles className="w-6 h-6 absolute opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-indigo-400" />
-              <MessageSquare className="w-6 h-6 group-hover:opacity-0 transition-opacity duration-300" />
+              <MessageSquare className="w-6 h-6" />
             </button>
           </motion.div>
         )}
@@ -121,8 +120,8 @@ export function AIChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className={`fixed bottom-6 ${language === 'ar' ? 'left-6' : 'right-6'} w-[calc(100vw-3rem)] sm:w-[400px] h-[600px] max-h-[calc(100vh-6rem)] z-50 flex flex-col shadow-2xl rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl`}
-            id="ai-recruiter"
+            className={`fixed chat-position ${language === 'ar' ? 'left-6' : 'right-6'} w-[calc(100vw-3rem)] sm:w-[400px] h-[600px] max-h-[calc(100dvh-10rem)] z-50 flex flex-col shadow-2xl chat-panel overflow-hidden`}
+            id="ai-recruiter" role="region" aria-labelledby="chat-title"
           >
             <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800/50 bg-white dark:bg-zinc-900">
               <div className="flex items-center gap-3">
@@ -130,19 +129,20 @@ export function AIChatbot() {
                   <Bot className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-sm text-zinc-900 dark:text-zinc-100">{t('chatbot.title')}</h3>
+                  <h3 id="chat-title" className="font-semibold text-sm text-zinc-900 dark:text-zinc-100">{t('chatbot.title')}</h3>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">{t('chatbot.subtitle')}</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
+                aria-label={language === 'ar' ? 'إغلاق المساعد' : 'Close assistant'}
                 className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div role="log" aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-4">
               {messages.map((msg) => (
                 <div key={msg.id} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   {msg.role === 'ai' && (
@@ -151,9 +151,9 @@ export function AIChatbot() {
                     </div>
                   )}
                   <div
-                    className={`px-4 py-2.5 rounded-2xl max-w-[80%] text-sm ${
+                    className={`px-4 py-2.5 rounded-2xl max-w-[80%] text-sm break-words ${
                       msg.role === 'user'
-                        ? `bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900 ${language === 'ar' ? 'rounded-tl-sm' : 'rounded-tr-sm'}`
+                        ? `bg-[var(--primary-container)] text-[var(--on-primary-container)] ${language === 'ar' ? 'rounded-tl-sm' : 'rounded-tr-sm'}`
                         : `bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 ${language === 'ar' ? 'rounded-tr-sm' : 'rounded-tl-sm'}`
                     }`}
                   >
@@ -202,10 +202,10 @@ export function AIChatbot() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={t('chatbot.placeholder')}
-                  className="flex-1 h-10 px-3 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-zinc-400 text-zinc-900 dark:text-zinc-100"
+                  aria-label={t('chatbot.placeholder')} placeholder={t('chatbot.placeholder')}
+                  className="min-w-0 flex-1 h-11 px-3 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-zinc-400 text-zinc-900 dark:text-zinc-100"
                 />
-                <Button type="submit" size="icon" variant="primary" disabled={!input.trim() || isTyping}>
+                <Button aria-label={language === 'ar' ? 'إرسال' : 'Send'} type="submit" size="icon" variant="primary" disabled={!input.trim() || isTyping}>
                   <Send className={`w-4 h-4 ${language === 'ar' ? 'rotate-180' : ''}`} />
                 </Button>
               </form>

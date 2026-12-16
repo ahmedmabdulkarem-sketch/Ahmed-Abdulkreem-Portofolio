@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Briefcase, Grid2X2, Home, Languages, Moon, Sun, Terminal } from 'lucide-react';
+import { Briefcase, FileText, Languages, Mail, Moon, Rss, Sun, Terminal, User } from 'lucide-react';
 import { useAppContext } from '@/contexts/AppContext';
 
 const destinations = [
-  { id: 'hero', icon: Home, label: 'nav.home' },
-  { id: 'projects', icon: Briefcase, label: 'nav.projects' },
-  { id: 'skills', icon: Grid2X2, label: 'nav.skills' },
-  { id: 'sandbox', icon: Terminal, label: 'nav.sandbox' },
+  { id: 'projects', icon: Briefcase, en: 'Work', ar: 'المشاريع' },
+  { id: 'about', icon: User, en: 'About', ar: 'عني' },
+  { id: 'experience', icon: FileText, en: 'Experience & CV', ar: 'الخبرة والسيرة' },
+  { id: 'sandbox', icon: Terminal, en: 'Try a Product Decision', ar: 'جرّب قرارًا' },
+  { id: 'practical-ai', icon: Rss, en: 'Practical AI & Product', ar: 'المحتوى المهني' },
+  { id: 'contact', icon: Mail, en: 'Contact', ar: 'تواصل' },
 ];
 
 export function Navigation() {
-  const { theme, toggleTheme, language, toggleLanguage, t } = useAppContext();
+  const { theme, toggleTheme, language, toggleLanguage } = useAppContext();
   const [activeSection, setActiveSection] = useState('hero');
   const ar = language === 'ar';
 
@@ -35,13 +37,13 @@ export function Navigation() {
       <div className="header-inner">
         <a className="portfolio-brand" href="#hero">
           <span aria-hidden="true">{ar ? 'أع' : 'AA'}</span>
-          <b>{ar ? 'أحمد عبد الكريم' : 'Ahmed Abdulkareem'}</b>
+          <b>{ar ? 'أحمد عبد الكريم' : 'Ahmed Abdul Karem'}</b>
         </a>
         <nav className="portfolio-nav" aria-label={ar ? 'التنقل الرئيسي' : 'Main navigation'}>
-          {destinations.map(({ id, icon: Icon, label }) => (
+          {destinations.map(({ id, icon: Icon, en, ar: labelAr }) => (
             <a key={id} href={'#' + id} aria-current={activeSection === id ? 'location' : undefined}>
               <span className="nav-icon"><Icon size={20} aria-hidden="true" /></span>
-              <span>{t(label)}</span>
+              <span>{ar ? labelAr : en}</span>
             </a>
           ))}
         </nav>

@@ -196,3 +196,59 @@ h1, h2, h3, h4 { font-family: var(--font-heading); }
 @media (max-width: 800px) {
   .portfolio-header { backdrop-filter: none; background: var(--surface); }
 }
+
+.hero-value { font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.45; font-weight: 650; margin-top: 1rem; max-width: 42ch; }
+.portfolio-hero h1 { font-size: clamp(2.7rem, 6.2vw, 6.25rem); }
+.hero-role { color: var(--primary); }
+.hero-atmosphere, .orbit-outer { animation: none; }
+.editorial-section h3 { font-size: 1.45rem; line-height: 1.25; font-weight: 650; }
+.editorial-prose { max-width: 72ch; line-height: 1.75; }
+.editorial-prose > * { margin-block-end: 1rem; }
+.editorial-prose ul { padding-inline-start: 1.5rem; list-style: disc; }
+.editorial-prose li + li { margin-top: .55rem; }
+.work-filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.case-card, .decision-card { padding: clamp(1rem, 3vw, 1.6rem); }
+.case-subtitle { color: var(--primary); font-weight: 650; margin-block: .5rem 1rem; }
+.case-card dt { margin-block-start: .9rem; font-weight: 700; }
+.case-card dd, .case-card details p, .other-work p { color: var(--on-surface-variant); margin-block: .3rem .65rem; line-height: 1.55; }
+.case-card details { margin-top: 1.15rem; border-top: 1px solid var(--outline-variant); }
+.case-card summary, .decision-card summary { color: var(--primary); font-weight: 700; cursor: pointer; min-height: 44px; align-content: center; }
+.journey { display: grid; gap: .45rem; list-style: decimal inside; }
+.journey li { background: var(--secondary-container); color: var(--on-secondary-container); padding: .6rem .8rem; border-radius: .65rem; }
+.other-work { margin-top: 1.5rem; }
+.text-link { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.experience-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.experience-list li { padding: 1.35rem; background: var(--surface-container); border-inline-start: 3px solid var(--primary); border-radius: .85rem; }
+.experience-list small, .experience-list p { color: var(--on-surface-variant); }
+.experience-list p { margin-top: .45rem; }
+.decision-card + .decision-card { margin-top: 1rem; }
+.decision-card > p { margin-top: .75rem; max-width: 68ch; }
+.scenario-label { color: var(--on-surface-variant); font-size: .875rem; }
+.decision-choices { display: grid; gap: .5rem; margin-block: 1rem; max-width: 43rem; }
+.decision-choices legend { font-weight: 700; margin-bottom: .6rem; }
+.decision-choices label { display: flex; align-items: center; gap: .75rem; border: 1px solid var(--outline); padding: .7rem .9rem; min-height: 44px; border-radius: .85rem; cursor: pointer; }
+.decision-choices label:has(:checked) { background: var(--secondary-container); color: var(--on-secondary-container); border-color: var(--primary); }
+.decision-choices input { accent-color: var(--primary); flex-shrink: 0; }
+.decision-feedback:not(:empty) { padding: .9rem 1rem; margin-bottom: 1rem; border-radius: .85rem; background: var(--primary-container); color: var(--on-primary-container); max-width: 68ch; }
+.portfolio-footer { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+
+@media (max-width: 1100px) {
+  .portfolio-nav { position: fixed; inset: auto 0 0; justify-content: flex-start; gap: 0; overflow-x: auto; background: var(--surface-container); border-top: 1px solid var(--outline-variant); padding: .35rem .25rem max(.35rem, env(safe-area-inset-bottom)); }
+  .portfolio-nav a { flex: 1 0 6.6rem; flex-direction: column; gap: .2rem; border-radius: 0; padding: .25rem .1rem; font-size: .68rem; }
+  .portfolio-nav a[aria-current] { background: transparent; }
+  .nav-icon { display: grid; place-items: center; height: 1.85rem; width: 3.15rem; border-radius: 100px; }
+  .portfolio-nav a[aria-current] .nav-icon { background: var(--primary-container); color: var(--on-primary-container); }
+  .portfolio-header { backdrop-filter: none; background: var(--surface); }
+  .portfolio-footer { padding-block-end: 7rem; }
+}
+@media (max-width: 850px) { .work-grid { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .experience-list { grid-template-columns: 1fr; }
+  .portfolio-hero { padding-top: 1.65rem; }
+}
+@media (max-width: 540px) {
+  .portfolio-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portfolio-nav a { white-space: normal; text-align: center; line-height: 1.2; }
+  .portfolio-footer { padding-block-end: calc(9rem + env(safe-area-inset-bottom)); }
+}

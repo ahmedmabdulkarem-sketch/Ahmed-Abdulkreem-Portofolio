@@ -1,9 +1,9 @@
-import { ArrowDown, FileText, Linkedin } from 'lucide-react';
+import { ArrowDown, FileText, Linkedin, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useAppContext } from '@/contexts/AppContext';
-import { linkedin } from '@/portfolioContent';
+import { asset, linkedin } from '@/portfolioContent';
 
-export function Hero() {
+export function Hero({ paused, onToggleMotion }: { paused: boolean; onToggleMotion: () => void }) {
   const ar = useAppContext().language === 'ar';
 
   return (
@@ -26,10 +26,14 @@ export function Hero() {
         <div className="orbit orbit-outer" aria-hidden="true" />
         <div className="orbit orbit-inner" aria-hidden="true" />
         <div className="hero-portrait">
-          <img src="https://tpkeuwuvsdxfedzvvhtm.supabase.co/storage/v1/object/public/Public%20General/Profile%20Picture.png"
+          <img src={asset('ahmed-portrait.png')}
             alt="" width="384" height="384" fetchPriority="high" />
         </div>
       </div>
+      <button type="button" className="motion-toggle" onClick={onToggleMotion}
+        aria-label={paused ? (ar ? 'تشغيل الحركة' : 'Resume animations') : (ar ? 'إيقاف الحركة' : 'Pause animations')}>
+        {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+      </button>
     </section>
   );
 }

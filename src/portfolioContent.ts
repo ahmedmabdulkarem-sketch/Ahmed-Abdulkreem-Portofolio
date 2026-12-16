@@ -1,3 +1,6 @@
+/// <reference types="vite/client" />
+
+export const asset = (file: string) => import.meta.env.BASE_URL + 'portfolio/' + file;
 export const linkedin = 'https://www.linkedin.com/in/ahmedabdulkarem/';
 export const instagram = 'https://www.instagram.com/iamahmedabdulkarem/';
 export const tiktok = 'https://www.tiktok.com/@iamahmedabdulkarem';

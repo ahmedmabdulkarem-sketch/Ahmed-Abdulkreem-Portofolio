@@ -1,7 +1,26 @@
+import { ArrowRight, Check, FileText, Instagram, Linkedin, MessageSquare, Package, Send, Truck, Workflow } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useAppContext } from '@/contexts/AppContext';
-import { cases, choices, instagram, linkedin, roles, tiktok } from '@/portfolioContent';
+import { asset, cases, choices, instagram, linkedin, roles, tiktok } from '@/portfolioContent';
+
+function TikTokIcon() {
+  return <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3h2.8c.3 2.1 1.6 3.4 3.7 3.8v2.8a7 7 0 0 1-3.7-1.2v6.2a5.7 5.7 0 1 1-5.7-5.7h.8v3a2.8 2.8 0 1 0 2.1 2.7V3Z" /></svg>;
+}
+
+function CaseGraphic({ id }: { id: string }) {
+  const icons = id === 'towa-logistics' ? [Package, Truck, Check] : id === 'madar' ? [MessageSquare, Send, Check] : [FileText, Workflow, Check];
+  const logo = id === 'towa-logistics' ? 'towa-logo.png' : id === 'madar' ? 'madar-logo.png' : null;
+
+  return (
+    <div className="case-graphic" data-project={id} aria-hidden="true">
+      {logo && <span className="case-logo"><img src={asset(logo)} alt="" width="120" height="44" loading="lazy" /></span>}
+      <div className="case-diagram">
+        {icons.map((Icon, index) => <span key={index}><Icon size={21} />{index < icons.length - 1 && <ArrowRight className="case-arrow" size={14} />}</span>)}
+      </div>
+    </div>
+  );
+}
 
 export function Work() {
   const ar = useAppContext().language === 'ar';
@@ -49,6 +68,7 @@ export function Work() {
       <div className="work-grid">
         {visibleCases.map(item => (
           <article className="md-surface case-card" key={item.id} id={item.id}>
+            <CaseGraphic id={item.id} />
             <h3>{item.title[l]}</h3>
             <p className="case-subtitle">{item.subtitle[l]}</p>
             <dl>
@@ -112,7 +132,9 @@ export function Experience() {
         {roles.map(role => <li key={role.company[0]}><small>{role.period[l]}</small><h3>{role.company[l]}</h3><strong>{role.title[l]}</strong><p>{role.description[l]}</p></li>)}
       </ol>
       <div className="editorial-prose"><p>{ar ? 'التعليم والتطوير المهني: بكالوريوس في الهندسة المدنية وProduct Management MasterClass من مسك.' : 'Education and development: Bachelor’s degree in Civil Engineering and the Misk Product Management MasterClass.'}</p></div>
-      <Button asChild variant="outline"><a href={linkedin}>{ar ? 'اطّلع على خبرتي عبر LinkedIn' : 'See my full experience on LinkedIn'}</a></Button>
+            <div className="hero-actions">
+        <Button asChild variant="outline"><a href={linkedin}><Linkedin size={17} aria-hidden="true" />{ar ? 'اطّلع على خبرتي عبر LinkedIn' : 'See my full experience on LinkedIn'}</a></Button>
+      </div>
     </section>
   );
 }
@@ -139,7 +161,7 @@ export function ProductDecision() {
           <legend>{ar ? 'بماذا تبدأ؟' : 'What do you do first?'}</legend>
           {choices.map((choice, i) => <label key={choice.label[0]}><input ref={i === 0 ? firstChoice : undefined} type="radio" name="decision" checked={selected === i} onChange={() => setSelected(i)} /> {choice.label[l]}</label>)}
         </fieldset>
-        <div aria-live="polite" className="decision-feedback">{selected !== null && <p>{choices[selected].feedback[l]}</p>}</div>
+        <div aria-live="polite" className="decision-feedback">{selected !== null && <p key={selected} className="decision-response">{choices[selected].feedback[l]}</p>}</div>
         <div className="hero-actions">
           {selected !== null && <Button variant="secondary" onClick={() => { setSelected(null); firstChoice.current?.focus(); }}>{ar ? 'جرّب اختيارًا آخر' : 'Try another choice'}</Button>}
           <Button asChild variant="outline"><a href="#towa-logistics">{ar ? 'اقرأ عن مشروع طوى اللوجستي' : 'Read the Towa Logistics case'}</a></Button>
@@ -149,7 +171,7 @@ export function ProductDecision() {
         <h3>{ar ? 'من الطلب إلى التوجيه' : 'From request to routing'}</h3>
         <p>{ar ? 'مثال توضيحي لسير عمل في n8n.' : 'An illustrative n8n workflow.'}</p>
         <div className="work-filters">{workflow.map((name, index) => <Button key={name} aria-pressed={step === index} variant={step === index ? 'secondary' : 'outline'} onClick={() => setStep(index)}>{name}</Button>)}</div>
-        <p aria-live="polite">{workflowDetails[step]}</p>
+        <div aria-live="polite"><p key={step} className="decision-response">{workflowDetails[step]}</p></div>
       </div>
     </section>
   );
@@ -170,8 +192,8 @@ export function ProfessionalContent() {
         <p>{ar ? 'ما المهمة التي تستغرق وقتًا طويلًا كل أسبوع؟ أرسل فكرتها دون مشاركة أسماء أو بيانات عملاء.' : 'What task takes up too much of your week? Tell me about it without sharing names or customer data.'}</p>
       </div>
       <div className="hero-actions">
-        <Button asChild><a href={instagram}>{ar ? 'تابع على إنستغرام' : 'Follow on Instagram'}</a></Button>
-        <Button asChild variant="outline"><a href={tiktok}>{ar ? 'تابع على تيك توك' : 'Follow on TikTok'}</a></Button>
+        <Button asChild><a href={instagram}><Instagram size={17} aria-hidden="true" />{ar ? 'تابع على إنستغرام' : 'Follow on Instagram'}</a></Button>
+        <Button asChild variant="outline"><a href={tiktok}><TikTokIcon />{ar ? 'تابع على تيك توك' : 'Follow on TikTok'}</a></Button>
       </div>
     </section>
   );
@@ -184,9 +206,9 @@ export function Contact() {
       <div><h2>{ar ? 'لنتحدث' : 'Let’s talk'}</h2></div>
       <div className="editorial-prose"><p>{ar ? 'إذا كنت توظّف في مجال المنتجات أو النمو، أو ترغب في مناقشة تحدٍ في تشغيل منصة للشركات، راسلني على LinkedIn. وإذا كانت لديك فكرة لمقطع عن الذكاء الاصطناعي أو تبسيط العمل اليومي، أرسلها على إنستغرام.' : 'If you’re hiring for a product or growth role, or want to discuss a B2B platform challenge, message me on LinkedIn. If you have an idea for a video about AI or making everyday work simpler, send it on Instagram.'}</p></div>
       <div className="hero-actions">
-        <Button asChild><a href={linkedin}>{ar ? 'راسلني على LinkedIn' : 'Message me on LinkedIn'}</a></Button>
-        <Button asChild variant="outline"><a href={instagram}>Instagram</a></Button>
-        <Button asChild variant="outline"><a href={tiktok}>TikTok</a></Button>
+        <Button asChild><a href={linkedin}><Linkedin size={17} aria-hidden="true" />{ar ? 'راسلني على LinkedIn' : 'Message me on LinkedIn'}</a></Button>
+        <Button asChild variant="outline"><a href={instagram}><Instagram size={17} aria-hidden="true" />Instagram</a></Button>
+        <Button asChild variant="outline"><a href={tiktok}><TikTokIcon />TikTok</a></Button>
       </div>
     </section>
   );

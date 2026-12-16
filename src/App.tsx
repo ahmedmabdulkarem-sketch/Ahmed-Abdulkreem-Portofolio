@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
 import { About, Contact, Experience, ProductDecision, ProfessionalContent, Work } from '@/components/PortfolioSections';
@@ -6,6 +6,7 @@ import { useAppContext } from '@/contexts/AppContext';
 import { linkedin } from '@/portfolioContent';
 
 export default function App() {
+  const [paused, setPaused] = useState(false);
   const ar = useAppContext().language === 'ar';
   const name = ar ? 'أحمد عبد الكريم' : 'Ahmed Abdul Karem';
   const role = ar ? 'قائد المنتجات الرقمية والنمو' : 'Digital Products & Growth Lead';
@@ -23,11 +24,11 @@ export default function App() {
   }, [ar, name, role]);
 
   return (
-    <div className="portfolio-app">
+    <div className="portfolio-app" data-motion-paused={paused}>
       <a className="skip-link" href="#content">{ar ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
       <Navigation />
       <main id="content" tabIndex={-1}>
-        <Hero />
+        <Hero paused={paused} onToggleMotion={() => setPaused(value => !value)} />
         <hr className="section-divider" />
         <Work />
         <hr className="section-divider" />

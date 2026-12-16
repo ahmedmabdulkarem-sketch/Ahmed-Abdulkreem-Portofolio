@@ -85,8 +85,20 @@ h1, h2, h3, h4 { font-family: var(--font-heading); }
 .portfolio-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--surface) 91%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--outline-variant); }
 .header-inner { max-width: 81rem; min-height: 4.5rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
 .portfolio-brand, .header-actions, .portfolio-nav, .portfolio-nav a { display: flex; align-items: center; gap: .5rem; }
-.portfolio-brand { font-size: .92rem; }
-.portfolio-brand > span { display: grid; place-items: center; border-radius: 1rem; width: 2.5rem; height: 2.5rem; background: var(--primary-container); color: var(--on-primary-container); font-weight: 800; }
+.portfolio-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  padding-block: 0.35rem;
+  border-radius: 0.5rem;
+  transition: opacity 180ms var(--motion-standard);
+}
+.portfolio-brand:hover { opacity: 0.85; }
+.brand-wordmark { display: inline-flex; align-items: baseline; gap: 0.3em; }
+.brand-first { font-weight: 600; color: var(--on-surface); }
+.brand-last { font-weight: 800; color: var(--primary); }
 .portfolio-nav a, .header-actions button { border-radius: 100px; min-height: 44px; padding-inline: .85rem; font-weight: 650; font-size: .82rem; color: var(--on-surface-variant); transition: background 180ms var(--motion-standard), color 180ms var(--motion-standard); white-space: nowrap; }
 .portfolio-nav a:hover, .header-actions button:hover { background: var(--surface-high); }
 .portfolio-nav a[aria-current] { color: var(--on-primary-container); background: var(--primary-container); }

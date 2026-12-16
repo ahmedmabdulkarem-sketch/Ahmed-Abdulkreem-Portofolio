@@ -35,9 +35,11 @@ export function Navigation() {
   return (
     <header className="portfolio-header">
       <div className="header-inner">
-        <a className="portfolio-brand" href="#hero">
-          <span aria-hidden="true">{ar ? 'أع' : 'AA'}</span>
-          <b>{ar ? 'أحمد عبد الكريم' : 'Ahmed Abdul Karem'}</b>
+        <a className="portfolio-brand" href="#hero" lang="en" dir="ltr" aria-label="Ahmed Abdulkarem">
+          <span className="brand-wordmark">
+            <span className="brand-first">Ahmed</span>{' '}
+            <span className="brand-last">Abdulkarem</span>
+          </span>
         </a>
         <nav className="portfolio-nav" aria-label={ar ? 'التنقل الرئيسي' : 'Main navigation'}>
           {destinations.map(({ id, icon: Icon, en, ar: labelAr }) => (

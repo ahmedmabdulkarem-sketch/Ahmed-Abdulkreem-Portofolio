@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 export const asset = (file: string) => import.meta.env.BASE_URL + 'portfolio/' + file;
+export const cv = asset('ahmed-abdul-karem-cv.pdf');
 export const linkedin = 'https://www.linkedin.com/in/ahmedabdulkarem/';
 export const instagram = 'https://www.instagram.com/iamahmedabdulkarem/';
 export const tiktok = 'https://www.tiktok.com/@iamahmedabdulkarem';
@@ -39,27 +40,27 @@ export const cases = [
 
 export const roles = [
   {
-    company: ['Towa Holding', 'طوى القابضة'],
+    company: ['Towa Development Company', 'طوى للتطوير'],
     title: ['Lead of Digital Products & Growth', 'قائد المنتجات الرقمية والنمو'],
     period: ['March 2026 to present', 'مارس ٢٠٢٦ إلى الآن'],
     description: ['I lead the roadmap across a product portfolio and work with design, engineering, and commercial teams on launches and adoption.', 'أقود خارطة الطريق عبر محفظة منتجات وأعمل مع فرق التصميم والهندسة والفرق التجارية على الإطلاق والتبنّي.'],
   },
   {
-    company: ['Madar Logistics Platform', 'منصة مدار اللوجستية'],
+    company: ['Madar Logistics', 'مدار اللوجستية'],
     title: ['Associate Product Marketing Manager', 'مساعد مدير تسويق المنتج'],
-    period: ['May 2025 to March 2026', 'مايو ٢٠٢٥ إلى مارس ٢٠٢٦'],
+    period: ['May 2025 to May 2026', 'مايو ٢٠٢٥ إلى مايو ٢٠٢٦'],
     description: ['I shaped feature messaging and worked on launch and sales materials for the Saudi market.', 'صغت رسائل المزايا وحضّرت مواد الإطلاق والمبيعات للسوق السعودي.'],
   },
   {
     company: ['Samoon IT', 'Samoon IT'],
-    title: ['Business Development Lead', 'قائد تطوير الأعمال'],
+    title: ['Business Development Executive', 'تنفيذي تطوير الأعمال'],
     period: ['June 2024 to May 2025', 'يونيو ٢٠٢٤ إلى مايو ٢٠٢٥'],
     description: ['I ran B2B discovery calls, presented SaaS solutions, and turned client needs into briefs.', 'أجريت جلسات لفهم احتياجات الشركات، وقدّمت حلول SaaS، وحوّلت المتطلبات إلى ملخصات للفريق.'],
   },
   {
     company: ['Booking.com', 'Booking.com'],
-    title: ['Customer Support, then Technical Support Specialist', 'دعم العملاء ثم اختصاصي الدعم التقني'],
-    period: ['April 2022 to December 2023', 'أبريل ٢٠٢٢ إلى ديسمبر ٢٠٢٣'],
+    title: ['Technical Support & Customer Operations', 'الدعم التقني وعمليات العملاء'],
+    period: ['February 2022 to December 2023', 'فبراير ٢٠٢٢ إلى ديسمبر ٢٠٢٣'],
     description: ['I helped customers and partners troubleshoot platform and booking issues.', 'ساعدت العملاء والشركاء على حل مشكلات استخدام المنصة والحجوزات.'],
   },
 ];

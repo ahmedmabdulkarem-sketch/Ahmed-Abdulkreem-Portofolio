@@ -1,8 +1,8 @@
-import { ArrowRight, Check, FileText, Instagram, Linkedin, MessageSquare, Package, Send, Truck, Workflow } from 'lucide-react';
+import { ArrowRight, Check, Download, FileText, Instagram, Linkedin, MessageSquare, Package, Send, Truck, Workflow } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useAppContext } from '@/contexts/AppContext';
-import { asset, cases, choices, instagram, linkedin, roles, tiktok } from '@/portfolioContent';
+import { asset, cases, choices, cv, instagram, linkedin, roles, tiktok } from '@/portfolioContent';
 
 function TikTokIcon() {
   return <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3h2.8c.3 2.1 1.6 3.4 3.7 3.8v2.8a7 7 0 0 1-3.7-1.2v6.2a5.7 5.7 0 1 1-5.7-5.7h.8v3a2.8 2.8 0 1 0 2.1 2.7V3Z" /></svg>;
@@ -107,7 +107,7 @@ export function About() {
     <section id="about" className="editorial-section">
       <div><h2>{ar ? 'عني' : 'About'}</h2></div>
       <div className="editorial-prose">
-        <p>{ar ? 'بدأت في الهندسة، ثم عملت في دعم العملاء والدعم التقني في Booking.com، وتطوير الأعمال في Samoon IT، وتسويق المنتجات في مدار. اليوم أقود المنتجات الرقمية والنمو في طوى القابضة.' : 'I started in engineering, then worked in customer and technical support at Booking.com, business development at Samoon IT, and product marketing at Madar. Today I lead digital products and growth at Towa Holding.'}</p>
+        <p>{ar ? 'بدأت في الهندسة، ثم عملت في دعم العملاء والدعم التقني في Booking.com، وتطوير الأعمال في Samoon IT، وتسويق المنتجات في مدار. اليوم أقود المنتجات الرقمية والنمو في شركة طوى للتطوير.' : 'I started in engineering, then worked in customer and technical support at Booking.com, business development at Samoon IT, and product marketing at Madar. Today I lead digital products and growth at Towa Development Company.'}</p>
         <p>{ar ? 'علّمني هذا المسار أن أنظر إلى المنتج من ثلاث زوايا: من سيستخدمه، ومن سيشغّله، وما الذي تحتاج الشركة إلى تحقيقه. قبل إضافة ميزة، أسأل: ما المشكلة التي نحلها، وكيف سنعرف أن الحل نجح؟' : 'That path taught me to see a product from three perspectives: who will use it, who will run it, and what the business needs it to do. Before adding a feature, I ask: What problem are we solving, and how will we know the solution worked?'}</p>
         <h3>{ar ? 'كيف أعمل' : 'How I work'}</h3>
         <ul>
@@ -132,7 +132,9 @@ export function Experience() {
         {roles.map(role => <li key={role.company[0]}><small>{role.period[l]}</small><h3>{role.company[l]}</h3><strong>{role.title[l]}</strong><p>{role.description[l]}</p></li>)}
       </ol>
       <div className="editorial-prose"><p>{ar ? 'التعليم والتطوير المهني: بكالوريوس في الهندسة المدنية وProduct Management MasterClass من مسك.' : 'Education and development: Bachelor’s degree in Civil Engineering and the Misk Product Management MasterClass.'}</p></div>
-            <div className="hero-actions">
+      <div className="hero-actions">
+        <Button asChild><a href={cv} target="_blank" rel="noopener noreferrer"><FileText size={17} aria-hidden="true" />{ar ? 'اعرض السيرة الذاتية' : 'View CV (PDF)'}</a></Button>
+        <Button asChild variant="outline"><a href={cv} download><Download size={17} aria-hidden="true" />{ar ? 'نزّل السيرة الذاتية' : 'Download CV'}</a></Button>
         <Button asChild variant="outline"><a href={linkedin}><Linkedin size={17} aria-hidden="true" />{ar ? 'اطّلع على خبرتي عبر LinkedIn' : 'See my full experience on LinkedIn'}</a></Button>
       </div>
     </section>

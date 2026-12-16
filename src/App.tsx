@@ -3,7 +3,7 @@ import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
 import { About, Contact, Experience, ProductDecision, ProfessionalContent, Work } from '@/components/PortfolioSections';
 import { useAppContext } from '@/contexts/AppContext';
-import { linkedin } from '@/portfolioContent';
+import { cv, linkedin } from '@/portfolioContent';
 
 export default function App() {
   const [paused, setPaused] = useState(false);
@@ -17,7 +17,7 @@ export default function App() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     const script = document.createElement('script');
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name, jobTitle: role, worksFor: { '@type': 'Organization', name: 'Towa Holding' }, sameAs: [linkedin], url: window.location.origin + window.location.pathname });
+    script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name, jobTitle: role, worksFor: { '@type': 'Organization', name: 'Towa Development Company' }, sameAs: [linkedin], url: window.location.origin + window.location.pathname });
     document.head.appendChild(script);
 
     return () => script.remove();
@@ -46,7 +46,7 @@ export default function App() {
       <footer className="portfolio-footer">
         <span>{name} · {ar ? 'الرياض، السعودية' : 'Riyadh, Saudi Arabia'}</span>
         <a className="text-link" href={linkedin}>LinkedIn</a>
-        <a className="text-link" href="#experience">{ar ? 'ملخص السيرة' : 'CV summary'}</a>
+        <a className="text-link" href={cv} target="_blank" rel="noopener noreferrer">{ar ? 'السيرة الذاتية' : 'CV'}</a>
         <a className="text-link" href="#practical-ai">{ar ? 'المحتوى المهني' : 'Professional content'}</a>
       </footer>
     </div>
